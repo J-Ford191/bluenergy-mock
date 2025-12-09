@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Bluenergy – Training for the Power & Energy Sector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ===== Basic Reset ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-bg: #050816;
+      --color-surface: #0b1020;
+      --color-surface-light: #f5f7fb;
+      --color-primary: #1e4c8f;
+      --color-accent: #00b8a9;
+      --color-text: #f9fbff;
+      --color-text-muted: #c3c9dd;
+      --color-border-subtle: rgba(255, 255, 255, 0.08);
+
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --shadow-card: 0 12px 30px rgba(5, 8, 22, 0.8);
+
+      --max-width: 1120px;
+      --transition-fast: 0.18s ease-out;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background: radial-gradient(circle at top left, #182a4b 0, #050816 38%, #020308 80%);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ===== Layout Helpers ===== */
+    .page {
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 4rem 0;
+      }
+    }
+
+    .section-heading {
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+    }
+
+    .section-kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      color: var(--color-text-muted);
+      max-width: 40rem;
+      margin-bottom: 2.4rem;
+    }
+
+    /* ===== Header / Nav ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(5, 8, 22, 0.9), rgba(5, 8, 22, 0.65));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.5rem;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .nav-logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #3a86ff 0, #1e4c8f 40%, #050816 85%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .nav-logo-mark span {
+      color: #f9fbff;
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+    }
+
+    .nav-title-main {
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .nav-title-sub {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--color-text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
+      border-radius: 999px;
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 184, 169, 0.65);
+      color: var(--color-accent);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .nav-cta:hover {
+      background: var(--color-accent);
+      color: #020308;
+      border-color: var(--color-accent);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #4cc9f0, #00b8a9, #f2f2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-body {
+      color: var(--color-text-muted);
+      max-width: 36rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      font-size: 0.9rem;
+      padding: 0.8rem 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), color var(--transition-fast), border var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 0 0, #3a86ff 0, #1e4c8f 35%, #050816 110%);
+      color: #f9fbff;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-accent);
+      border: 1px solid rgba(0, 184, 169, 0.6);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 184, 169, 0.08);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-meta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--color-accent);
+      box-shadow: 0 0 0 6px rgba(0, 184, 169, 0.16);
+    }
+
+    .hero-panel {
+      background: radial-gradient(circle at 15% 0, #253b70 0, #101630 40%, #050816 98%);
+      border-radius: 26px;
+      padding: 1.8rem 1.6rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(111, 151, 245, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-panel-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--color-text-muted);
+    }
+
+    .hero-panel-chip {
+      font-size: 0.7rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(0, 184, 169, 0.12);
+      color: var(--color-accent);
+      border: 1px solid rgba(0, 184, 169, 0.5);
+    }
+
+    .hero-panel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-pill {
+      padding: 0.85rem 0.9rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 12, 35, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-pill-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--color-text-muted);
+    }
+
+    .hero-pill-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .hero-stats-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1.2rem;
+    }
+
+    .hero-stat {
+      min-width: 90px;
+    }
+
+    .hero-stat-number {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-panel {
+        order: -1;
+      }
+    }
+
+    /* ===== Areas of Expertise ===== */
+    .expertise {
+      background: radial-gradient(circle at top right, #1e4c8f22 0, #050816 48%);
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 960px) {
+      .expertise-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .expertise-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .expertise-card {
+      background: rgba(9, 13, 32, 0.96);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem 1.3rem 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .expertise-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 -20%, rgba(0, 184, 169, 0.18), transparent 65%);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      pointer-events: none;
+    }
+
+    .expertise-card:hover::before {
+      opacity: 1;
+    }
+
+    .expertise-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .expertise-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    .expertise-link {
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+      color: var(--color-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .expertise-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--color-text-muted);
+    }
+
+    /* ===== Delivery Modes ===== */
+    .delivery {
+      background: var(--color-surface);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .delivery-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .delivery-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .delivery-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .delivery-card {
+      background: radial-gradient(circle at top left, #1e4c8f26 0, #050816 65%);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.1rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .delivery-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--color-accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .delivery-title {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .delivery-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ===== Courses Overview ===== */
+    .courses {
+      background: radial-gradient(circle at top center, #1e4c8f20 0, #050816 48%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .course-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .course-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .course-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .course-card {
+      background: rgba(9, 13, 32, 0.96);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem 1.3rem 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .course-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--color-text-muted);
+    }
+
+    .course-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .course-summary {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    .course-meta {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.2rem;
+    }
+
+    /* ===== About / Founder ===== */
+    .about {
+      background: var(--color-surface);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .about-stat {
+      padding: 0.9rem 0.9rem 0.8rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: radial-gradient(circle at top left, #1e4c8f2b 0, #040714 70%);
+    }
+
+    .about-stat-number {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .about-stat-label {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .founder-card {
+      background: radial-gradient(circle at top left, #1e4c8f2a 0, #050816 80%);
+      border-radius: var(--radius-xl);
+      padding: 1.7rem 1.6rem 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .founder-chip {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--color-accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .founder-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .founder-role {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .founder-text {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .founder-note {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ===== CTA / Contact ===== */
+    .cta {
+      background: radial-gradient(circle at top center, #00b8a922 0, #050816 48%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 4rem;
+    }
+
+    .cta-inner {
+      background: linear-gradient(135deg, #1e4c8f, #00b8a9);
+      border-radius: 26px;
+      padding: 2rem 2rem 2.2rem;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+      color: #020308;
+    }
+
+    @media (max-width: 900px) {
+      .cta-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .cta-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .cta-text {
+      font-size: 0.95rem;
+      color: rgba(2, 3, 8, 0.8);
+      margin-bottom: 1.4rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn-cta-primary {
+      background: #020308;
+      color: #f9fbff;
+    }
+
+    .btn-cta-primary:hover {
+      background: #050816;
+      transform: translateY(-1px);
+    }
+
+    .btn-cta-secondary {
+      background: rgba(2, 3, 8, 0.1);
+      color: #020308;
+      border: 1px solid rgba(2, 3, 8, 0.4);
+    }
+
+    .cta-contact {
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .cta-contact strong {
+      font-weight: 600;
+    }
+
+    .cta-contact a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 1.5rem 0 2rem;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      background: #050816;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.1rem;
+    }
+
+    .footer-links a {
+      color: var(--color-text-muted);
+    }
+
+    /* ===== Smooth Scroll ===== */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- ===== Header / Nav ===== -->
+    <header>
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="nav-logo-mark">
+            <span>BE</span>
+          </div>
+          <div class="nav-title">
+            <div class="nav-title-main">The Bluenergy</div>
+            <div class="nav-title-sub">Training for the Power &amp; Energy Sector</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#courses">Courses</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a href="#calendar" class="nav-cta">Training Calendar</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <main>
+      <section id="home" class="hero">
+        <div class="shell">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-kicker">Training for the power &amp; energy sector</div>
+              <h1 class="hero-title">
+                Powering <span>knowledge</span> for the energy transition
+              </h1>
+              <p class="hero-body">
+                The Bluenergy designs specialist training for engineers, operators and leaders in power and utilities.
+                From conventional plants to renewables, hydrogen and battery energy storage systems, we turn complex
+                technology into practical learning.
+              </p>
+              <div class="hero-actions">
+                <a href="#courses" class="btn btn-primary">View course catalogue</a>
+                <a href="#calendar" class="btn btn-secondary">View training calendar</a>
+              </div>
+              <div class="hero-meta">
+                <div class="hero-meta-item">
+                  <div class="hero-meta-dot"></div>
+                  <span>Expert-led programmes since 2021</span>
+                </div>
+                <div class="hero-meta-item">
+                  <div class="hero-meta-dot"></div>
+                  <span>For utilities, IPPs and energy regulators</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="hero-panel" aria-label="Bluenergy at a glance">
+              <div class="hero-panel-head">
+                <div class="hero-panel-title">Bluenergy at a glance</div>
+                <div class="hero-panel-chip">Power &amp; utilities focus</div>
+              </div>
+              <div class="hero-panel-grid">
+                <div class="hero-pill">
+                  <div class="hero-pill-label">Areas we cover</div>
+                  <div class="hero-pill-value">Generation, grid, renewables, storage</div>
+                </div>
+                <div class="hero-pill">
+                  <div class="hero-pill-label">Formats</div>
+                  <div class="hero-pill-value">Live online, in-person, study tours</div>
+                </div>
+                <div class="hero-pill">
+                  <div class="hero-pill-label">Who we train</div>
+                  <div class="hero-pill-value">Engineers, operators, decision-makers</div>
+                </div>
+                <div class="hero-pill">
+                  <div class="hero-pill-label">Approach</div>
+                  <div class="hero-pill-value">Applied, case-based &amp; interactive</div>
+                </div>
+              </div>
+              <div class="hero-stats-row">
+                <div class="hero-stat">
+                  <div class="hero-stat-number">100+</div>
+                  <div class="hero-stat-label">Courses delivered</div>
+                </div>
+                <div class="hero-stat">
+                  <div class="hero-stat-number">600+</div>
+                  <div class="hero-stat-label">Professionals trained</div>
+                </div>
+                <div class="hero-stat">
+                  <div class="hero-stat-number">10+</div>
+                  <div class="hero-stat-label">International markets</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Areas of Expertise ===== -->
+      <section class="expertise">
+        <div class="shell">
+          <div class="section-kicker">Areas of expertise</div>
+          <h2 class="section-heading">Deep specialisation across the power value chain</h2>
+          <p class="section-subtitle">
+            Our programmes are built with subject matter experts and practitioners to help your teams master both
+            established and emerging technologies in generation, transmission and the new energy landscape.
+          </p>
+
+          <div class="expertise-grid">
+            <article class="expertise-card">
+              <div class="expertise-tag">Generation</div>
+              <h3 class="expertise-title">Turbines &amp; boiler engineering</h3>
+              <p class="expertise-desc">
+                Efficiency, performance and reliability for steam cycle plants, including turbines, boilers and balance of plant.
+              </p>
+              <div class="expertise-link">Explore courses →</div>
+            </article>
+
+            <article class="expertise-card">
+              <div class="expertise-tag">Electrical</div>
+              <h3 class="expertise-title">Electrical systems &amp; protection</h3>
+              <p class="expertise-desc">
+                Protection coordination, excitation systems, arc flash and substation engineering for safe, reliable operation.
+              </p>
+              <div class="expertise-link">Explore courses →</div>
+            </article>
+
+            <article class="expertise-card">
+              <div class="expertise-tag">Renewables</div>
+              <h3 class="expertise-title">Solar &amp; renewable integration</h3>
+              <p class="expertise-desc">
+                Utility-scale solar, wind and hybrid systems with a focus on grid integration, variability and performance.
+              </p>
+              <div class="expertise-link">Explore courses →</div>
+            </article>
+
+            <article class="expertise-card">
+              <div class="expertise-tag">Hydrogen</div>
+              <h3 class="expertise-title">Hydrogen &amp; Power-to-X</h3>
+              <p class="expertise-desc">
+                Production, storage and safety fundamentals, plus how hydrogen interacts with existing power assets.
+              </p>
+              <div class="expertise-link">Explore courses →</div>
+            </article>
+
+            <article class="expertise-card">
+              <div class="expertise-tag">Storage</div>
+              <h3 class="expertise-title">Battery energy storage systems</h3>
+              <p class="expertise-desc">
+                Grid-scale BESS design, operation, safety and economics for engineers and decision-makers.
+              </p>
+              <div class="expertise-link">Explore courses →</div>
+            </article>
+
+            <article class="expertise-card">
+              <div class="expertise-tag">Asset management</div>
+              <h3 class="expertise-title">Reliability &amp; asset strategy</h3>
+              <p class="expertise-desc">
+                Maintenance strategies, asset health and lifecycle planning to maximise availability and minimise risk.
+              </p>
+              <div class="expertise-link">Explore courses →</div>
+            </article>
+
+            <article class="expertise-card">
+              <div class="expertise-tag">Transmission</div>
+              <h3 class="expertise-title">Transmission &amp; grid operations</h3>
+              <p class="expertise-desc">
+                System planning, operations and control in an increasingly dynamic and decentralised grid.
+              </p>
+              <div class="expertise-link">Explore courses →</div>
+            </article>
+
+            <article class="expertise-card">
+              <div class="expertise-tag">Finance &amp; risk</div>
+              <h3 class="expertise-title">Project finance &amp; risk</h3>
+              <p class="expertise-desc">
+                Commercial frameworks, risk allocation and project finance for conventional and renewable projects.
+              </p>
+              <div class="expertise-link">Explore courses →</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Delivery Modes ===== -->
+      <section class="delivery" id="calendar">
+        <div class="shell delivery-inner">
+          <div>
+            <div class="section-kicker">How we deliver</div>
+            <h2 class="section-heading">Flexible formats tailored to your teams</h2>
+            <p class="section-subtitle">
+              Choose the format that best fits your operations. All programmes are interactive, case-based and designed
+              to bring real-world scenarios from power plants, utilities and project sites into the learning room.
+            </p>
+          </div>
+          <div class="delivery-grid">
+            <article class="delivery-card">
+              <div class="delivery-label">Live online</div>
+              <div class="delivery-title">Digital classrooms</div>
+              <p class="delivery-desc">
+                Instructor-led virtual sessions with exercises, Q&amp;A and group discussions for distributed teams.
+              </p>
+            </article>
+            <article class="delivery-card">
+              <div class="delivery-label">In-person</div>
+              <div class="delivery-title">Workshops on-site</div>
+              <p class="delivery-desc">
+                Deep-dive, hands-on workshops at your facilities or central venues, focused on your specific assets.
+              </p>
+            </article>
+            <article class="delivery-card">
+              <div class="delivery-label">Study tours</div>
+              <div class="delivery-title">Technical learning journeys</div>
+              <p class="delivery-desc">
+                Curated visits to plants, utilities and technology providers for immersive, peer-to-peer learning.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Courses Overview ===== -->
+      <section id="courses" class="courses">
+        <div class="shell">
+          <div class="section-kicker">Course catalogue</div>
+          <h2 class="section-heading">Representative programmes</h2>
+          <p class="section-subtitle">
+            Below are examples of the types of programmes we run. Each course can be delivered as a public run, an
+            in-house session for your organisation, or fully customised to your assets and learning objectives.
+          </p>
+
+          <div class="course-list">
+            <article class="course-card">
+              <div class="course-tag">Electrical &amp; protection</div>
+              <h3 class="course-title">Power system protection masterclass</h3>
+              <p class="course-summary">
+                Fundamentals, coordination and case studies of faults and misoperations to strengthen safety and reliability.
+              </p>
+              <div class="course-meta">
+                <span>3 days</span>
+                <span>Online / in-person</span>
+              </div>
+            </article>
+
+            <article class="course-card">
+              <div class="course-tag">Storage</div>
+              <h3 class="course-title">Battery energy storage systems: design &amp; operation</h3>
+              <p class="course-summary">
+                Architectures, components, integration, safety and operational considerations for grid-scale BESS.
+              </p>
+              <div class="course-meta">
+                <span>3 days</span>
+                <span>Engineers, planners</span>
+              </div>
+            </article>
+
+            <article class="course-card">
+              <div class="course-tag">Renewables</div>
+              <h3 class="course-title">Utility-scale solar plants for utilities</h3>
+              <p class="course-summary">
+                Design, performance, O&amp;M and grid integration of large-scale PV plants for utilities and IPPs.
+              </p>
+              <div class="course-meta">
+                <span>3 days</span>
+                <span>Mixed audience</span>
+              </div>
+            </article>
+
+            <article class="course-card">
+              <div class="course-tag">Hydrogen</div>
+              <h3 class="course-title">Hydrogen fundamentals for the power sector</h3>
+              <p class="course-summary">
+                Production, storage, safety and economics of hydrogen, plus implications for existing power assets.
+              </p>
+              <div class="course-meta">
+                <span>2 days</span>
+                <span>Technical &amp; commercial</span>
+              </div>
+            </article>
+
+            <article class="course-card">
+              <div class="course-tag">Finance &amp; risk</div>
+              <h3 class="course-title">Renewable energy project finance &amp; risk</h3>
+              <p class="course-summary">
+                Project structures, cash flow modelling and risk allocation for utility-scale renewable projects.
+              </p>
+              <div class="course-meta">
+                <span>3 days</span>
+                <span>Developers, finance</span>
+              </div>
+            </article>
+
+            <article class="course-card">
+              <div class="course-tag">Asset management</div>
+              <h3 class="course-title">Reliability-centred maintenance in power plants</h3>
+              <p class="course-summary">
+                Maintenance strategies, failure modes and asset health management to support availability and safety.
+              </p>
+              <div class="course-meta">
+                <span>3 days</span>
+                <span>Maintenance, ops</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== About / Founder ===== -->
+      <section id="about" class="about">
+        <div class="shell about-grid">
+          <div>
+            <div class="section-kicker">About The Bluenergy</div>
+            <h2 class="section-heading">A specialist training partner for power &amp; utilities</h2>
+            <p class="section-subtitle">
+              Founded in Singapore in 2021, The Bluenergy focuses exclusively on the power and energy sector. We bring
+              together subject matter experts and proven practitioners to design programmes that move beyond theory into
+              real-world application.
+            </p>
+
+            <p class="section-subtitle" style="margin-bottom: 1.4rem;">
+              We work with utilities, IPPs, regulators, system operators and project developers across the region to
+              equip engineers, operators and leaders with the capabilities needed for a rapidly evolving energy system.
+            </p>
+
+            <div class="about-stats">
+              <div class="about-stat">
+                <div class="about-stat-number">2021</div>
+                <div class="about-stat-label">Year established<br />in Singapore</div>
+              </div>
+              <div class="about-stat">
+                <div class="about-stat-number">100+</div>
+                <div class="about-stat-label">Courses designed<br />and delivered</div>
+              </div>
+              <div class="about-stat">
+                <div class="about-stat-number">600+</div>
+                <div class="about-stat-label">Participants from<br />across the sector</div>
+              </div>
+              <div class="about-stat">
+                <div class="about-stat-number">10+</div>
+                <div class="about-stat-label">Markets across<br />Asia &amp; beyond</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="founder-card" aria-label="Founder">
+            <div class="founder-chip">Founder &amp; principal</div>
+            <div class="founder-name">Mohammed Fareed</div>
+            <div class="founder-role">Founder, The Bluenergy</div>
+            <p class="founder-text">
+              Fareed has spent over two decades in the training industry, building regional teams and developing
+              programmes for utilities, IPPs and energy regulators. Since 2009, he has focused on power and energy,
+              working with partners worldwide to design courses that connect technical depth with practical, business-oriented perspectives.
+            </p>
+            <p class="founder-text">
+              He is passionate about helping engineers, operators and leaders stay ahead of rapid technology shifts
+              reshaping the grid — from renewables and hydrogen to large-scale storage and digitalisation.
+            </p>
+            <p class="founder-note">
+              Today, The Bluenergy partners with organisations to co-create learning journeys that align with strategy,
+              asset portfolio and talent development goals.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===== CTA / Contact ===== -->
+      <section id="contact" class="cta">
+        <div class="shell">
+          <div class="cta-inner">
+            <div>
+              <h2 class="cta-title">Ready to power up your team’s capabilities?</h2>
+              <p class="cta-text">
+                Talk to us about upcoming public courses or a customised programme for your organisation. We can align
+                content to your assets, technologies and strategic priorities across generation, grid and the new energy landscape.
+              </p>
+              <div class="cta-actions">
+                <a href="mailto:info@thebluenergy.com" class="btn btn-cta-primary">Email The Bluenergy</a>
+                <a href="#courses" class="btn btn-cta-secondary">View course catalogue</a>
+              </div>
+            </div>
+            <div class="cta-contact">
+              <p><strong>Contact</strong></p>
+              <p>
+                Email:
+                <a href="mailto:info@thebluenergy.com">info@thebluenergy.com</a><br />
+                Phone:
+                <a href="tel:+65XXXXXXXX">+65 XXXX XXXX</a> <!-- replace with real number if needed -->
+              </p>
+              <p style="margin-top: 0.7rem;">
+                <strong>Registered office</strong><br />
+                80 Changi Road, #04-09<br />
+                Centropod @ Changi<br />
+                Singapore 419715
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+      <div class="footer-inner">
+        <div>© The Bluenergy Pte. Ltd. · UEN 202116737E</div>
+        <div class="footer-links">
+          <a href="#home">Top</a>
+          <a href="#courses">Courses</a>
+          <a href="#about">About</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
